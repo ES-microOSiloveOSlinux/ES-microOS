@@ -1,0 +1,211 @@
+#include <LiquidCrystal_I2C.h>
+
+#include <LiquidCrystal.h>
+
+// Inizializzazione LCD (RS, E, D4, D5, D6, D7)
+LiquidCrystal lcd(12, 11, 5, 4, 3, 8);
+
+const int PIN_BTN_DOWN = 2;    // Pulsante per scorrere il menu
+const int PIN_BTN_SELECT =  7;  // Pulsante per confermare/selezionare
+
+// Voci del Menu Principale
+const int TOTAL_ITEMS = 6;
+const char* menuItems[TOTAL_ITEMS] = {
+  "1. Info Sistema",
+  "2. Test RAM",
+  "3. Orologio Tempo Funzionamento",
+  "4. Gioco Riflessi",
+  "5. Super Risparmio Energetico",
+  "6. Easter Egg (Scroll)"
+};
+
+int currentSelection = 0;
+bool lastStateDown = HIGH;
+bool lastStateSelect = HIGH;
+
+void setup() {
+  pinMode(PIN_BTN_DOWN, INPUT_PULLUP);
+  pinMode(PIN_BTN_SELECT, INPUT_PULLUP);
+  
+  lcd.begin(16, 2);
+  lcd.print("Mini-OS v2.0 LCD");
+  lcd.setCursor(0, 1);
+  lcd.print("Avvio in corso...");
+  delay(2000);
+  updateMenuDisplay();
+}
+
+void loop() {
+  // Gestione pulsante Giù (Pin 2)
+  int readingDown = digitalRead(PIN_BTN_DOWN);
+  if (readingDown == LOW && lastStateDown == HIGH) {
+    currentSelection = (currentSelection + 1) % TOTAL_ITEMS;
+    updateMenuDisplay();
+    delay(200); // Antirimbalzo
+  }
+  lastStateDown = readingDown;
+
+  // Gestione pulsante Seleziona (Pin 7)
+  int readingSelect = digitalRead(PIN_BTN_SELECT);
+  if (readingSelect == LOW && lastStateSelect == HIGH) {
+    executeAction(currentSelection);
+    if (currentSelection != 4) { // Se non siamo entrati nel Super Risparmio, aggiorna il menu
+      updateMenuDisplay();
+    }
+    delay(300); // Antirimbalzo
+  }
+  lastStateSelect = readingSelect;
+}
+
+// Mostra il menu sul display a 2 righe
+void updateMenuDisplay() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(">");
+  lcd.print(menuItems[currentSelection]);
+  
+  // Mostra la voce successiva sulla seconda riga (se esiste)
+  int nextItem = (currentSelection + 1) % TOTAL_ITEMS;
+  lcd.setCursor(1, 1);
+  lcd.print(menuItems[nextItem]);
+}
+
+void executeAction(int option) {
+  lcd.clear();
+  
+  if (option == 0) {
+    // 1. Info Sistema
+    lcd.setCursor(0, 0);
+    lcd.print("Arduino Uno R3");
+    lcd.setCursor(0, 1);
+    lcd.print("Mini-OS v2.0 LCD");
+    delay(3000);
+  } 
+  else if (option == 1) {
+    // 2. Test RAM
+    lcd.setCursor(0, 0);
+    lcd.print("RAM Libera:");
+    lcd.setCursor(0, 1);
+    lcd.print(freeRam());
+    lcd.print(" Bytes");
+    delay(3000);
+  } 
+  else if (option == 2) {
+    // 3. Orologio Uptime
+    unsigned long totalSecs = millis() / 1000;
+    unsigned long mins = totalSecs / 60;
+    unsigned long secs = totalSecs % 60;
+    
+    lcd.setCursor(0, 0);
+    lcd.print("Uptime Attivo:");
+    lcd.setCursor(0, 1);
+    lcd.print(mins);
+    lcd.print("m ");
+    lcd.print(secs);
+    lcd.print("s");
+    delay(3000);
+  } 
+  else if (option == 3) {
+    // 4. Gioco Riflessi
+    lcd.setCursor(0, 0);
+    lcd.print("Pronto... Attendi");
+    delay(random(2000, 4000));
+    
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("PREMI ORA! (Pin7)");
+    unsigned long startTime = millis();
+    
+    bool pressed = false;
+    while (millis() - startTime < 3000) {
+      if (digitalRead(PIN_BTN_SELECT) == LOW) {
+        unsigned long reactionTime = millis() - startTime;
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print("Tempo: ");
+        lcd.print(reactionTime);
+        lcd.print("ms");
+        pressed = true;
+        delay(3000);
+        break;
+      }
+    }
+    if (!pressed) {
+      lcd.clear();
+      lcd.print("Tempo scaduto!");
+      delay(2000);
+    }
+  } 
+  else if (option == 4) {
+    // 5. Super Risparmio Energetico (Uscita con doppio clic su Seleziona)
+    lcd.clear();
+    bool superMode = true;
+    
+    while (superMode) {
+      // Mostra solo l'orologio in grande
+      unsigned long totalSecs = millis() / 1000;
+      unsigned long mins = totalSecs / 60;
+      unsigned long secs = totalSecs % 60;
+      
+      lcd.setCursor(0, 0);
+      lcd.print("SUPER RISPARMIO");
+      lcd.setCursor(0, 1);
+      lcd.print("Tempo: ");
+      if(mins < 10) lcd.print("0");
+      lcd.print(mins);
+      lcd.print(":");
+      if(secs < 10) lcd.print("0");
+      lcd.print(secs);
+      
+      // Controllo doppio clic rapido per uscire (entro 400ms)
+      if (digitalRead(PIN_BTN_SELECT) == LOW) {
+        delay(50); // debounce
+        unsigned long pressTime = millis();
+        bool secondPress = false;
+        
+        while (millis() - pressTime < 400) {
+          if (digitalRead(PIN_BTN_SELECT) == LOW) {
+            secondPress = true;
+            break;
+          }
+        }
+        
+        if (secondPress) {
+          superMode = false; // Esce dalla modalità
+          lcd.clear();
+          lcd.print("Risveglio OS...");
+          delay(1000);
+        } else {
+          // Se è un clic singolo, attende il rilascio
+          while(digitalRead(PIN_BTN_SELECT) == LOW);
+        }
+      }
+      delay(200);
+    }
+  }
+  else if (option == 5) {
+    // 6. Easter Egg: Testo scorrevole per 2 giri
+    String message = "   *** BENVENUTO NEL MINI-OS SEGRETO! CREATO PER TE! ***   ";
+    int loops = 0;
+    
+    while (loops < 2) {
+      for (int i = 0; i <= message.length() - 16; i++) {
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print("EASTER EGG MODE");
+        lcd.setCursor(0, 1);
+        lcd.print(message.substring(i, i + 16));
+        delay(300);
+      }
+      loops++;
+    }
+    delay(1000);
+  }
+}
+
+// Funzione di servizio per calcolare la RAM libera
+int freeRam() {
+  extern int __heap_start, *__brkval;
+  int v;
+  return (int) &v - (__brkval == 0 ? (int) &__heap_start : (int) __brkval);
+}
