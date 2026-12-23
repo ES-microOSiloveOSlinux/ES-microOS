@@ -1,2 +1,4 @@
 # ES-microOS
-Lightweight menu-based micro-OS for Arduino &amp; ESP32-S3 with 16x2 LCD, mini-games, 8-bit music, R4 LED matrix support, and Wi-Fi web controls.
+![E-microOS full setup with LCD, LED matrix and joystick](IMG_20261223_232409.jpg)
+![E-microOS 16x2 I2C LCD menu](IMG_20261223_232444.jpg)
+![E-microOS LED matrix and wiring](IMG_20261223_232452.jpg)
