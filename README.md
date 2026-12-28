@@ -36,7 +36,7 @@
 
 | Board / Component | Role in Setup |
 | :--- | :--- |
-| **Arduino and ESP32-S3 Boards** | Microcontroller targets across the 15 firmware variants |
+| **Arduino and ESP32-S3 Boards** | Microcontroller targets across the 5 firmware variants |
 | **16x2 LCD (I2C)** | Main text interface (`SDA` / `SCL`, typically `0x27`) |
 | **LED Matrix** | Visual status and matrix animations |
 | **Joystick / Push Buttons** | Menu navigation and in-game controls |
