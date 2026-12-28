@@ -28,7 +28,7 @@
 - 🎵 **8-bit Buzzer Audio** — Beeps, alerts, and retro melodies through a piezo buzzer.
 - 🔴 **LED Matrix Visuals** — Eye-catching matrix feedback and animations on supported setups.
 - 🌐 **Wi-Fi & Web Features** — Extra capabilities on Wi-Fi-capable boards such as **ESP32-S3** and **Arduino UNO R4 WiFi**.
-- 🧩 **16 Firmware Variants** — Organized sketches under `ino_output/` so you can pick the build that fits your hardware.
+- 🧩 **5 Firmware Variants** — Organized sketches under `ino_output/` so you can pick the build that fits your hardware.
 
 ---
 
