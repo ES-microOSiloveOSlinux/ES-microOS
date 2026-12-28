@@ -9,7 +9,7 @@
 
 ## 📖 Overview
 
-**E-microOS** (and **ES-microOS**) is a collection of **15 custom firmware variants** designed to bring a clean, menu-driven micro-operating system experience to accessible microcontroller hardware. Whether you are testing a classic **16x2 I2C LCD** menu, playing built-in mini-games, triggering 8-bit buzzer sounds, lighting up an LED matrix, or exploring Wi-Fi web controls on supported boards, everything is organized for fast tinkering and easy flashing.
+**E-microOS** (and **ES-microOS**) is a collection of ** 5 custom firmware variants** designed to bring a clean, menu-driven micro-operating system experience to accessible microcontroller hardware. Whether you are testing a classic **16x2 I2C LCD** menu, playing built-in mini-games, triggering 8-bit buzzer sounds, lighting up an LED matrix, or exploring Wi-Fi web controls on supported boards, everything is organized for fast tinkering and easy flashing.
 
 ---
 
@@ -47,7 +47,7 @@
 ## 📂 Repository Structure
 
 ```text
-├── ino_output/               # 15 firmware sketch folders (.ino)
+├── ino_output/               # 5 firmware sketch folders (.ino)
 ├── IMG_20261223_232409.jpg   # Full setup overview
 ├── IMG_20261223_232444.jpg   # 16x2 LCD menu close-up
 ├── IMG_20261223_232452.jpg   # LED matrix and wiring close-up
